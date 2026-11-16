@@ -27,8 +27,9 @@ Strategy: **Committed** — accent carries identity (CTAs, labels, focus, hover 
 ## Layout
 - Max content width 1200px, fluid section padding via `clamp()` for rhythm.
 - Hero: dot-grid + radial accent glow, left copy + right terminal panel (the brand's imagery).
-- Services: **bento grid** (featured card spans 2 cols) — deliberately not an identical card grid.
+- Services: **bento grid** (featured card spans 2 cols) — deliberately not an identical card grid. AIOps is a full-width `.wide` card closing the grid (text left, tags right).
 - Process: 3 numbered steps (a real sequence — numbering earns its place here only).
+- Engagements: two cards (Project, Fractional DevOps lead), each ending in a "Good fit if…" line pinned to the bottom; keep those lines one line long so dividers align.
 - Tech stack: grouped capability chips. Contact: form + direct channels.
 
 ## Motion

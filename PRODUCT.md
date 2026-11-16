@@ -8,7 +8,7 @@ brand
 Engineering leaders and founders (VP Eng, CTO, platform/infra leads) at startups and mid-size companies, mostly in Metro Atlanta and the US. They're evaluating whether to hire a senior DevOps / platform consultant to fix cloud cost, reliability, security, or delivery-speed problems they can't staff internally. They arrive skeptical, technical-adjacent, and short on time — they want fast proof of seniority and relevant outcomes.
 
 ## Product Purpose
-A personal consulting site for Ofir Shtrull, operating under the FTC-Cloud brand. It exists to convert qualified visitors into intro calls. Success = a credible, senior first impression that makes a technical buyer trust Ofir with production infrastructure, and a frictionless path to contact.
+A personal consulting site for Ofir Shtrull, operating under the FTC-Cloud brand. It exists to convert qualified visitors into intro calls. Positioning: DevOps, platform & AI (AIOps: ops agents for alert/log triage, CI failure diagnosis, infra change review). Ofir has managed DevOps teams of 10+ and leads AI at his current (unnamed) employer; offers project work and a fractional DevOps lead engagement. Success = a credible, senior first impression that makes a technical buyer trust Ofir with production infrastructure, and a frictionless path to contact.
 
 ## Brand Personality
 Senior, precise, battle-tested. Voice is first-person ("I"), plain-spoken, outcome-focused — no agency fluff, no hype adjectives. Three words: **senior, precise, calm**. The interface should feel like it was built by the kind of engineer you'd trust with your platform: deliberate, technically literate, quietly confident.
