@@ -44,6 +44,12 @@ document.addEventListener("DOMContentLoaded", function () {
       menuIcon.classList.toggle("active", open);
       menuIcon.setAttribute("aria-expanded", String(open));
     });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("active")) {
+        closeMenu();
+        menuIcon.focus();
+      }
+    });
   }
 
   /* ---------- Smooth-scroll anchors + close menu ---------- */
@@ -144,22 +150,16 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setStatus("Please enter a valid email address.", "error");
       if (message.length < 10) return setStatus("A little more detail helps — at least 10 characters.", "error");
 
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      const original = submitBtn.innerHTML;
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = "Sending…";
-      setStatus("", "");
-
-      // No backend yet — simulate, then guide the user to a direct channel.
-      setTimeout(() => {
-        submitBtn.innerHTML = "Message sent ✓";
-        setStatus("Thanks, " + name + " — I'll be in touch within a day.", "success");
-        contactForm.reset();
-        setTimeout(() => {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = original;
-        }, 2200);
-      }, 1100);
+      // No backend: hand off to the visitor's mail app. Fields stay filled in case nothing opens.
+      const to = contactForm.getAttribute("action").split("?")[0];
+      const subject = "Intro call: " + name;
+      const body = message + "\n\n" + name + " <" + email + ">";
+      const href = to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      // Some mail clients silently drop mailto: URLs past ~2000 chars.
+      if (href.length > 2000) return setStatus("That's too long to hand off to an email app. Shorten it, or email it to shtrull@gmail.com directly.", "error");
+      window.location.href = href;
+      setStatus("Your email app should open with this message ready to send. Nothing opened? Email shtrull@gmail.com or call +1 (470) 403-8250.", "");
+      if (typeof gtag === "function") gtag("event", "generate_lead", { method: "contact_form" });
     });
   }
 });

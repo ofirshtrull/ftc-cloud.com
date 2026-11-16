@@ -18,7 +18,11 @@
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Ofir Shtrull — DevOps & Platform Engineering Consultant">
     <meta property="og:description" content="Ship faster, sleep better. Senior DevOps consulting for secure, cost-efficient cloud platforms on AWS, GCP & Kubernetes.">
-    <meta property="og:image" content="https://ftc-cloud.com/assests/logos/logo.png">
+    <meta property="og:image" content="https://ftc-cloud.com/assests/og/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ship faster. Sleep better. Ofir Shtrull, DevOps &amp; platform engineering consultant.">
+    <meta property="og:site_name" content="FTC-Cloud">
     <meta property="og:url" content="https://ftc-cloud.com/">
     <meta property="og:type" content="website">
 
@@ -26,7 +30,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Ofir Shtrull — DevOps & Platform Engineering Consultant">
     <meta name="twitter:description" content="Ship faster, sleep better. Senior DevOps consulting for secure, cost-efficient cloud platforms.">
-    <meta name="twitter:image" content="https://ftc-cloud.com/assests/logos/logo.png">
+    <meta name="twitter:image" content="https://ftc-cloud.com/assests/og/og-image.png">
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://ftc-cloud.com/">
@@ -51,7 +55,7 @@
     </script>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/styles.css?v=7">
+    <link rel="stylesheet" href="css/styles.css?v=8">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,8 +71,9 @@
       "@type": "ProfessionalService",
       "name": "FTC-Cloud",
       "url": "https://ftc-cloud.com/",
-      "logo": "https://ftc-cloud.com/assests/logos/logo.png",
-      "image": "https://ftc-cloud.com/assests/logos/logo.png",
+      "logo": "https://ftc-cloud.com/assests/og/logo-512.png",
+      "image": "https://ftc-cloud.com/assests/og/og-image.png",
+      "email": "shtrull@gmail.com",
       "description": "Senior DevOps & platform engineering consulting by Ofir Shtrull. Cloud migration, Kubernetes, CI/CD, FinOps and SecOps on AWS & GCP.",
       "telephone": "+1-470-403-8250",
       "priceRange": "$$$",
@@ -102,7 +107,7 @@
     </script>
 
     <!-- Preload Critical Assets -->
-    <link rel="preload" href="css/styles.css?v=7" as="style">
+    <link rel="preload" href="css/styles.css?v=8" as="style">
 </head>
 
 <body>
@@ -111,7 +116,7 @@
     <header role="banner">
         <div class="container header-container">
             <div class="logo">
-                <a href="#intro" aria-label="FTC-Cloud — home">
+                <a href="#intro">
                     <svg class="logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
                         <rect x="1" y="1" width="38" height="38" rx="11" fill="var(--accent-soft)" stroke="var(--accent-line)"/>
                         <path d="M13.5 22.5a3.4 3.4 0 0 1-.3-6.8 4.8 4.8 0 0 1 9.2-1.3 3.3 3.3 0 0 1 .2 6.6" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -122,7 +127,7 @@
                 </a>
             </div>
             <nav role="navigation" aria-label="Main navigation">
-                <ul>
+                <ul id="primary-nav">
                     <li><a href="#services">Services</a></li>
                     <li><a href="#process">How I work</a></li>
                     <li><a href="#about">About</a></li>
@@ -452,6 +457,12 @@
                         pipeline nobody trusts. I'll reply personally, usually within a day.</p>
                     <ul class="contact-channels">
                         <li>
+                            <a href="mailto:shtrull@gmail.com">
+                                <span class="channel-label">Email</span>
+                                <span class="channel-value">shtrull@gmail.com</span>
+                            </a>
+                        </li>
+                        <li>
                             <a href="tel:+14704038250">
                                 <span class="channel-label">Call</span>
                                 <span class="channel-value">+1 (470) 403-8250</span>
@@ -465,7 +476,7 @@
                         </li>
                     </ul>
                 </div>
-                <form id="contact-form" class="contact-form" novalidate>
+                <form id="contact-form" class="contact-form" action="mailto:shtrull@gmail.com?subject=Intro%20call" method="post" enctype="text/plain" novalidate>
                     <div class="form-group">
                         <label for="name">Name <span class="required" aria-hidden="true">*</span></label>
                         <input type="text" id="name" name="name" autocomplete="name" required aria-required="true" placeholder="Jane Doe">
@@ -479,7 +490,7 @@
                         <textarea id="message" name="message" rows="5" required aria-required="true" placeholder="We're migrating to GCP and our pipeline is fragile…"></textarea>
                     </div>
                     <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-                    <button type="submit">Send message</button>
+                    <button type="submit">Send via email</button>
                 </form>
             </div>
         </section>
@@ -521,7 +532,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="scripts/script.js?v=7" defer></script>
+    <script src="scripts/script.js?v=8" defer></script>
 </body>
 
 </html>

@@ -14,7 +14,7 @@ Engineering-credible dark. Deep cool-slate near-black canvas, one electric signa
 ### Light
 - bg `oklch(0.975 0.004 248)` · surface `oklch(1 0 0)` · border `oklch(0.88 0.008 248)`
 - ink `oklch(0.22 0.02 248)` · muted `oklch(0.44 0.018 248)`
-- accent `oklch(0.54 0.13 232)` · accent-ink `oklch(0.99 0 0)`
+- accent `oklch(0.5 0.13 232)` · accent-ink `oklch(0.99 0 0)` (keep ≥4.5:1 on accent-soft chips; 0.54 is too light)
 
 Strategy: **Committed** — accent carries identity (CTAs, labels, focus, hover lines, glow); slate carries the surface. No gradient text.
 
