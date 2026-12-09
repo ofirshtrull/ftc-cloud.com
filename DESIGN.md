@@ -21,7 +21,7 @@ Strategy: **Committed** — accent carries identity (CTAs, labels, focus, hover 
 ## Typography
 - Display: **Bricolage Grotesque** (700–800), tight tracking, `text-wrap: balance`.
 - Body/UI: **Hanken Grotesk** (400–700).
-- Mono labels: **JetBrains Mono** (500–600) — used only for the terminal-path section labels (`~/services`), kicker, and stat units. Deliberate system, not decoration.
+- Mono labels: **JetBrains Mono** (500–600) — used only for the logo wordmark (`~/ftc-cloud` + accent cursor), the terminal-path section labels (`~/services`), kicker, and stat units. Deliberate system, not decoration.
 - Fluid `clamp()` scale, ≥1.25 ratio. Hero display max ~clamp ceiling 5rem.
 
 ## Layout

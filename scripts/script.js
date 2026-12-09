@@ -140,7 +140,7 @@ document.addEventListener("DOMContentLoaded", function () {
       // Some mail clients silently drop mailto: URLs past ~2000 chars.
       if (href.length > 2000) return setStatus("That's too long to hand off to an email app. Shorten it, or email it to shtrull@gmail.com directly.", "error");
       window.location.href = href;
-      setStatus("Your email app should open with this message ready to send. Nothing opened? Email shtrull@gmail.com or call +1 (470) 403-8250.", "");
+      setStatus("Your email app should open with this message ready to send. Nothing opened? Email shtrull@gmail.com.", "");
       if (typeof gtag === "function") gtag("event", "generate_lead", { method: "contact_form" });
     });
   }

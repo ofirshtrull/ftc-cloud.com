@@ -20,7 +20,7 @@ GitHub Pages, auto-deploys on **push to `main`** (`.github/workflows/static.yml`
 ## Conventions & gotchas
 - **Cache-bust on every CSS/JS change.** Bump the `?v=N` query on the `styles.css` / `script.js` links in all three HTML files together (currently `v=9`). Stale CSS in browsers is otherwise a real problem.
 - **Scope global element selectors.** Header is `<header role="banner">` and section/footer headings are also `<header>`/`<nav>`. Bare `header {}` / `nav ul {}` rules leak and break section heads/footer — always scope to `header[role="banner"]`. (Bit us twice.)
-- **Icons are inline SVG, theme-aware.** Service-card icons, the logo mark, and nav icons use `currentColor` / `var(--accent)` so they adapt dark↔light. No raster image icons — don't reintroduce PNG icons. Favicon: `assests/favicon/mark.svg` (+ PNG fallbacks).
+- **Icons are inline SVG, theme-aware.** Service-card icons and nav icons use `currentColor` / `var(--accent)` so they adapt dark↔light. No raster image icons — don't reintroduce PNG icons. Favicon: `assests/favicon/mark.svg` (+ PNG fallbacks).
 - **Theme:** dark is the default; set pre-paint via inline `<head>` script to avoid flash; user choice persisted in `localStorage`. Light theme must stay coherent.
 - **Fonts are self-hosted.** Three latin-subset variable woff2 files in `assests/fonts/`, declared with `@font-face` at the top of `styles.css`, two preloaded in each HTML `<head>`. No Google Fonts request — don't add one back.
 - **Hero entrance is CSS-only** (`.hero-in`, staggered with `--i`). Don't put `.reveal` on hero elements: `.js .reveal` hides them until `script.js` runs, and forever if it fails to load.
@@ -30,6 +30,9 @@ GitHub Pages, auto-deploys on **push to `main`** (`.github/workflows/static.yml`
 
 ## Deploy artifact
 The workflow `rm`s `AGENTS.md`, `PRODUCT.md`, `DESIGN.md` before upload so internal docs don't ship. Add any new repo-only file to that step.
+
+## Logo
+The logo is the mono wordmark `~/ftc-cloud` with an accent cursor block (`.logo-wordmark`, static, no blink), the same system as the `~/section` labels. The square version for favicons is `assests/favicon/mark.svg` (`~/` plus the cursor); the PNG favicons and `assests/og/logo-512.png` are rendered from it with headless Chrome (`--default-background-color=00000000` keeps the corners transparent).
 
 ## Share images
 `assests/og/og-image.png` (1200×630, og/twitter/schema image) and `assests/og/logo-512.png` (schema logo) are rendered from HTML with headless Chrome. If the hero headline changes, regenerate the OG card.

@@ -290,15 +290,23 @@ header[role="banner"].scrolled {
     gap: 0.6rem;
     color: var(--ink);
 }
-.logo-mark { width: 40px; height: 40px; display: block; flex: none; }
+/* Logo is the terminal-path wordmark, the same system as the ~/section labels */
 .logo-wordmark {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.2rem;
-    letter-spacing: -0.02em;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 1.12rem;
+    letter-spacing: -0.01em;
     color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
 }
-.logo-dot { color: var(--accent); }
+.logo-path { color: var(--faint); }
+.logo-cursor {
+    width: 0.55em; height: 1.15em;
+    margin-left: 0.2em;
+    background: var(--accent);
+}
 
 header[role="banner"] nav ul {
     display: flex;
