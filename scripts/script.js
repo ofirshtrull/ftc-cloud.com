@@ -11,14 +11,6 @@ document.addEventListener("DOMContentLoaded", function () {
       try { localStorage.setItem("theme", next); } catch (e) {}
     });
   }
-  // Follow system changes only if the user hasn't chosen explicitly
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
-    try {
-      if (!localStorage.getItem("theme")) {
-        htmlEl.setAttribute("data-theme", e.matches ? "dark" : "light");
-      }
-    } catch (err) {}
-  });
 
   /* ---------- Header scroll state ---------- */
   const header = document.querySelector("header");
@@ -52,21 +44,10 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* ---------- Smooth-scroll anchors + close menu ---------- */
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      const id = this.getAttribute("href");
-      if (id === "#" || id.length < 2) return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      closeMenu();
-      target.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-        block: "start",
-      });
-    });
-  });
+  /* ---------- Close the mobile menu on in-page links ---------- */
+  // Scrolling itself is native (CSS scroll-behavior + scroll-padding-top), so the URL hash
+  // updates and section links stay shareable.
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => anchor.addEventListener("click", closeMenu));
 
   /* ---------- Scroll-to-top ---------- */
   const scrollToTopBtn = document.createElement("button");
@@ -152,8 +133,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // No backend: hand off to the visitor's mail app. Fields stay filled in case nothing opens.
       const to = contactForm.getAttribute("action").split("?")[0];
-      const subject = "Intro call: " + name;
-      const body = message + "\n\n" + name + " <" + email + ">";
+      // The +site address and the subject tag mark this mail as coming from the website.
+      const subject = "[ftc-cloud.com] Intro call: " + name;
+      const body = message + "\n\n" + name + " <" + email + ">\n\nSent from the contact form on ftc-cloud.com";
       const href = to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       // Some mail clients silently drop mailto: URLs past ~2000 chars.
       if (href.length > 2000) return setStatus("That's too long to hand off to an email app. Shorten it, or email it to shtrull@gmail.com directly.", "error");

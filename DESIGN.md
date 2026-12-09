@@ -30,7 +30,7 @@ Strategy: **Committed** — accent carries identity (CTAs, labels, focus, hover 
 - Services: **bento grid** (featured card spans 2 cols) — deliberately not an identical card grid. AIOps is a full-width `.wide` card closing the grid (text left, tags right).
 - Process: 3 numbered steps (a real sequence — numbering earns its place here only).
 - Engagements: two cards (Project, Fractional DevOps lead), each ending in a "Good fit if…" line pinned to the bottom; keep those lines one line long so dividers align.
-- Tech stack: grouped capability chips. Contact: form + direct channels.
+- Tech stack: six grouped capability chip cards (keep the count a multiple of 3 so the last row has no orphan). Contact: form + direct channels.
 
 ## Motion
 - CSS hero entrance (staggered, ease-out-quint), above-the-fold visible by default.

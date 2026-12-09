@@ -26,4 +26,4 @@ Senior, precise, battle-tested. Voice is first-person ("I"), plain-spoken, outco
 - **Engineering-credible, not engineering-costume.** Technical voice (mono labels, terminal motif) used as a deliberate, sparing system that means something — never as wallpaper.
 
 ## Accessibility & Inclusion
-WCAG 2.1 AA: body text ≥4.5:1, large text ≥3:1, visible focus rings, keyboard-navigable nav and form, full `prefers-reduced-motion` alternatives. Dark default with a coherent light theme via the existing toggle; respects system preference.
+WCAG 2.1 AA: body text ≥4.5:1, large text ≥3:1, visible focus rings, keyboard-navigable nav and form, full `prefers-reduced-motion` alternatives. Dark default with a coherent light theme via the existing toggle; the visitor's choice is remembered.

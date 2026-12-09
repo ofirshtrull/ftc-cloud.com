@@ -3,6 +3,26 @@
    Engineering-credible dark. Committed cyan accent.
    ========================================================= */
 
+/* ---------- Fonts (self-hosted variable files, latin subset) ---------- */
+@font-face {
+    font-family: 'Bricolage Grotesque';
+    src: url('../assests/fonts/bricolage-grotesque.woff2') format('woff2');
+    font-weight: 500 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Hanken Grotesk';
+    src: url('../assests/fonts/hanken-grotesk.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../assests/fonts/jetbrains-mono.woff2') format('woff2');
+    font-weight: 500 600;
+    font-display: swap;
+}
+
 /* ---------- Tokens ---------- */
 :root {
     /* Dark is the default theme */
@@ -436,7 +456,7 @@ header[role="banner"] nav ul li a:not(.nav-cta):not(.nav-icon):hover::after { wi
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1rem 2rem;
+    gap: 0.4rem 2rem;
     list-style: none;
     margin: 0; padding: 0;
     color: var(--muted);
@@ -451,6 +471,16 @@ header[role="banner"] nav ul li a:not(.nav-cta):not(.nav-icon):hover::after { wi
     letter-spacing: -0.02em;
 }
 .hero-trust-mono { font-family: var(--font-mono); color: var(--accent); }
+
+/* Hero entrance is pure CSS: it must not wait on (or fail with) script.js */
+.hero-in {
+    animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+}
+/* The h1 is the LCP element: it slides but never starts transparent */
+h1.hero-in { animation-name: hero-rise; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(20px); } }
+@keyframes hero-rise { from { transform: translateY(20px); } }
 
 /* Terminal panel */
 .hero-panel { perspective: 1400px; }
@@ -491,6 +521,12 @@ header[role="banner"] nav ul li a:not(.nav-cta):not(.nav-icon):hover::after { wi
     margin: 0;
     white-space: pre;
     overflow-x: auto;
+}
+.terminal-note {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--faint);
+    margin: 0.9rem 0 0 0.25rem;
 }
 .t-prompt { color: var(--accent); }
 .t-cmd { color: var(--ink); }
@@ -575,6 +611,23 @@ header[role="banner"] nav ul li a:not(.nav-cta):not(.nav-icon):hover::after { wi
 .bento-card h3 { font-size: var(--step-1); margin-bottom: 0.6rem; color: var(--ink); }
 .featured h3 { font-size: var(--step-2); }
 .bento-card p { color: var(--muted); font-size: var(--step-0); line-height: 1.6; }
+.card-list {
+    list-style: none;
+    margin: 1.25rem 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+    color: var(--ink-soft);
+    max-width: 62ch;
+}
+.card-list li { position: relative; padding-left: 1.5rem; }
+.card-list li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0.8em;
+    width: 0.65rem; height: 1px;
+    background: var(--accent);
+}
 .card-tags {
     display: flex;
     flex-wrap: wrap;
@@ -876,10 +929,6 @@ footer {
     transform: none;
     transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.js .reveal[data-reveal-delay="1"].is-visible { transition-delay: 0.08s; }
-.js .reveal[data-reveal-delay="2"].is-visible { transition-delay: 0.16s; }
-.js .reveal[data-reveal-delay="3"].is-visible { transition-delay: 0.24s; }
-.js .reveal[data-reveal-delay="4"].is-visible { transition-delay: 0.32s; }
 
 /* ---------- Legal pages ---------- */
 .legal-section {
@@ -910,9 +959,8 @@ footer {
     .contact-grid { grid-template-columns: 1fr; }
     .bento { grid-template-columns: repeat(2, 1fr); }
     .bento-card.featured { grid-column: span 2; grid-row: auto; }
-}
 
-@media (max-width: 760px) {
+    /* Nav collapses here, not at 760: five links + icons + CTA need ~950px */
     header[role="banner"] nav ul {
         display: none;
         position: fixed;
@@ -937,7 +985,9 @@ footer {
     .menu-icon.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .menu-icon.active span:nth-child(2) { opacity: 0; }
     .menu-icon.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
 
+@media (max-width: 760px) {
     .bento { grid-template-columns: 1fr; }
     .bento-card.featured { grid-column: auto; }
     .bento-card.wide { grid-template-columns: 1fr; }
@@ -960,6 +1010,7 @@ footer {
         transition-duration: 0.001ms !important;
     }
     .js .reveal { opacity: 1 !important; transform: none !important; }
+    .hero-in, h1.hero-in { animation: none; }
     .terminal { transform: none !important; }
     .t-caret { animation: none; }
 }

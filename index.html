@@ -17,11 +17,11 @@
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Ofir Shtrull — DevOps, Platform & AI Consultant">
-    <meta property="og:description" content="Ship faster, sleep better. Senior DevOps consulting for secure, cost-efficient cloud platforms on AWS, GCP & Kubernetes, with AI built into how you operate.">
+    <meta property="og:description" content="DevOps lead. AI lead. One person. I run cloud platforms on AWS, GCP and Kubernetes, and build the ops agents that help run them.">
     <meta property="og:image" content="https://ftc-cloud.com/assests/og/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Ship faster. Sleep better. Ofir Shtrull, DevOps, platform &amp; AI consultant.">
+    <meta property="og:image:alt" content="DevOps lead. AI lead. One person. Ofir Shtrull, DevOps, platform &amp; AI consultant.">
     <meta property="og:site_name" content="FTC-Cloud">
     <meta property="og:url" content="https://ftc-cloud.com/">
     <meta property="og:type" content="website">
@@ -29,7 +29,7 @@
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Ofir Shtrull — DevOps, Platform & AI Consultant">
-    <meta name="twitter:description" content="Ship faster, sleep better. Senior DevOps & AI consulting for secure, cost-efficient cloud platforms.">
+    <meta name="twitter:description" content="DevOps lead. AI lead. One person. Senior DevOps and AI consulting for cloud platforms on AWS, GCP and Kubernetes.">
     <meta name="twitter:image" content="https://ftc-cloud.com/assests/og/og-image.png">
 
     <!-- Canonical URL -->
@@ -55,14 +55,11 @@
     </script>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="css/styles.css?v=8">
+    <link rel="stylesheet" href="css/styles.css?v=9">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
-        rel="stylesheet">
+    <!-- Fonts are self-hosted (declared in styles.css); preload the two used above the fold -->
+    <link rel="preload" href="assests/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assests/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Structured Data Markup (Schema.org) -->
     <script type="application/ld+json">
@@ -105,9 +102,6 @@
         gtag('js', new Date());
         gtag('config', 'G-L3DQY5XR8G');
     </script>
-
-    <!-- Preload Critical Assets -->
-    <link rel="preload" href="css/styles.css?v=8" as="style">
 </head>
 
 <body>
@@ -130,6 +124,7 @@
                 <ul id="primary-nav">
                     <li><a href="#services">Services</a></li>
                     <li><a href="#process">How I work</a></li>
+                    <li><a href="#engagements">Engagements</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#technologies">Stack</a></li>
                     <li class="nav-divider" aria-hidden="true"></li>
@@ -168,48 +163,47 @@
             <div class="hero-bg" aria-hidden="true"></div>
             <div class="container hero-grid">
                 <div class="hero-copy">
-                    <p class="kicker reveal" data-reveal>
+                    <p class="kicker hero-in">
                         <span class="kicker-dot" aria-hidden="true"></span>
                         DevOps, Platform &amp; AI Consulting
                     </p>
-                    <h1 id="hero-heading" class="reveal" data-reveal data-reveal-delay="1">
-                        Ship faster.<br>Sleep better.
+                    <h1 id="hero-heading" class="hero-in" style="--i:1">
+                        DevOps lead.<br>AI lead.<br>One person.
                     </h1>
-                    <p class="hero-sub reveal" data-reveal data-reveal-delay="2">
-                        I'm <strong>Ofir Shtrull</strong>. I help engineering teams run secure, cost-efficient
-                        cloud platforms on AWS, GCP and Kubernetes, and put AI to work in how they ship and
-                        operate them.
+                    <p class="hero-sub hero-in" style="--i:2">
+                        I'm <strong>Ofir Shtrull</strong>. I've managed DevOps teams of 10+ and I lead AI where
+                        I work today. I bring both to your AWS, GCP and Kubernetes platform.
                     </p>
-                    <div class="hero-actions reveal" data-reveal data-reveal-delay="3">
+                    <div class="hero-actions hero-in" style="--i:3">
                         <a href="#contact" class="btn btn-primary">Book a free intro call</a>
                         <a href="#services" class="btn btn-ghost">See what I do
                             <span class="btn-arrow" aria-hidden="true">→</span>
                         </a>
                     </div>
-                    <ul class="hero-trust reveal" data-reveal data-reveal-delay="4">
+                    <ul class="hero-trust hero-in" style="--i:4">
                         <li><span class="hero-trust-num">10+</span> years in production</li>
                         <li><span class="hero-trust-mono">PCI · HIPAA · SOC 2</span></li>
-                        <li><span class="hero-trust-mono">DevOps team lead · AI lead</span></li>
                     </ul>
                 </div>
 
-                <div class="hero-panel reveal" data-reveal data-reveal-delay="3" aria-hidden="true">
+                <div class="hero-panel hero-in" style="--i:3" aria-hidden="true">
                     <div class="terminal">
                         <div class="terminal-bar">
                             <span class="terminal-dot"></span>
                             <span class="terminal-dot"></span>
                             <span class="terminal-dot"></span>
-                            <span class="terminal-title">ofir@ftc-cloud — platform</span>
+                            <span class="terminal-title">ofir@ftc-cloud — this site</span>
                         </div>
-                        <pre class="terminal-body"><span class="t-prompt">~/ftc-cloud ›</span> <span class="t-cmd">platform status</span>
-<span class="t-ok">✔</span> infra/terraform     <span class="t-dim">applied</span>   42 resources
-<span class="t-ok">✔</span> k8s/argocd          <span class="t-dim">synced</span>    healthy
-<span class="t-ok">✔</span> ci/github-actions   <span class="t-dim">green</span>     1m42s
-<span class="t-ok">✔</span> slo/availability    <span class="t-accent">99.98%</span>    on budget
-<span class="t-ok">✔</span> cost/finops         <span class="t-accent">-37%</span>      vs. last qtr
-<span class="t-ok">✔</span> ai/triage           <span class="t-dim">on-call</span>   RCA in 4m
+                        <!-- The deploy workflow replaces the sha/date markers; keep them intact. -->
+                        <pre class="terminal-body"><span class="t-prompt">~/ftc-cloud ›</span> <span class="t-cmd">site status</span>
+<span class="t-ok">✔</span> build    <span class="t-dim">none</span>          plain HTML, CSS, JS
+<span class="t-ok">✔</span> deps     <span class="t-dim">0</span>             no framework, no npm
+<span class="t-ok">✔</span> fonts    <span class="t-dim">self-hosted</span>   3 woff2 files
+<span class="t-ok">✔</span> deploy   <span class="t-dim">actions</span>       on push to main
+<span class="t-ok">✔</span> commit   <span class="t-accent"><!--sha-->working<!--/sha--></span>       <!--date-->tree<!--/date-->
 <span class="t-prompt">~/ftc-cloud ›</span> <span class="t-cmd">ship --safely</span><span class="t-caret"></span></pre>
                     </div>
+                    <p class="terminal-note">Real output. It describes the page you're reading.</p>
                 </div>
             </div>
         </section>
@@ -237,6 +231,12 @@
                             management, policy-as-code and compliance left — so vulnerabilities get caught at
                             commit time, not in an audit. Experienced building and operating to
                             <strong>PCI-DSS</strong>, <strong>HIPAA</strong> and <strong>SOC 2</strong> requirements.</p>
+                        <ul class="card-list">
+                            <li>Code, dependency and image scanning in CI that fails the build on what matters, and stays quiet on what doesn't.</li>
+                            <li>Secrets out of repos and into a manager, with rotation.</li>
+                            <li>Policy-as-code on Terraform plans and cluster admission.</li>
+                            <li>Audit evidence collected by the pipeline, not by hand the week before.</li>
+                        </ul>
                         <ul class="card-tags">
                             <li>PCI · HIPAA · SOC 2</li>
                             <li>Policy as code</li>
@@ -254,8 +254,8 @@
                             </svg>
                         </span>
                         <h3>FinOps</h3>
-                        <p>Cloud bills that finally make sense. I find the waste, set budgets and guardrails, and
-                            cut spend without slowing anyone down.</p>
+                        <p>I find what you pay for and don't use, right-size the rest, and put budgets and alerts
+                            on each team's spend, so the bill stops being a surprise.</p>
                     </article>
 
                     <article class="bento-card">
@@ -267,8 +267,9 @@
                             </svg>
                         </span>
                         <h3>Cloud Migration</h3>
-                        <p>Move to AWS or GCP with minimal downtime and a clear rollback plan — leveraging the
-                            platform instead of just lifting and shifting.</p>
+                        <p>Move to AWS or GCP in stages, with a tested rollback at each one. Cutovers get
+                            rehearsed, and the old environment stays up until the new one has carried real
+                            traffic.</p>
                     </article>
 
                     <article class="bento-card">
@@ -279,8 +280,8 @@
                             </svg>
                         </span>
                         <h3>Kubernetes</h3>
-                        <p>Take monoliths and legacy workloads to Kubernetes done right — resilient, observable
-                            and genuinely cloud-native, not just containerized.</p>
+                        <p>Monoliths and legacy workloads moved to Kubernetes with health checks, autoscaling,
+                            resource limits and dashboards in place before the first production deploy.</p>
                     </article>
 
                     <article class="bento-card">
@@ -293,8 +294,8 @@
                             </svg>
                         </span>
                         <h3>CI/CD Pipelines</h3>
-                        <p>Fast, reliable, secure delivery with Jenkins, GitHub Actions and ArgoCD — pipelines
-                            shaped to your workflow, not a template.</p>
+                        <p>Pipelines on Jenkins, GitHub Actions and ArgoCD that finish in minutes, fail only
+                            for real reasons, and make a rollback a routine step.</p>
                     </article>
 
                     <article class="bento-card">
@@ -306,8 +307,8 @@
                             </svg>
                         </span>
                         <h3>Architecture &amp; IaC</h3>
-                        <p>Honest assessment of where you are, a pragmatic plan for where you're going, and the
-                            Terraform to get you there.</p>
+                        <p>An honest read of where you are, a plan sized to your team, and all of it in
+                            Terraform, so the next change is a pull request and not a console click.</p>
                     </article>
 
                     <article class="bento-card wide">
@@ -351,8 +352,8 @@
                     <li class="process-step">
                         <span class="step-index" aria-hidden="true">01</span>
                         <h3>Assess</h3>
-                        <p>I audit your infrastructure, pipelines, cost and security posture, then show you the
-                            real risks and the highest-leverage fixes — in plain language.</p>
+                        <p>I audit your infrastructure, pipelines, cost and security, then show you the
+                            real risks and the fixes that pay off most — in plain language.</p>
                     </li>
                     <li class="process-step">
                         <span class="step-index" aria-hidden="true">02</span>
@@ -363,8 +364,8 @@
                     <li class="process-step">
                         <span class="step-index" aria-hidden="true">03</span>
                         <h3>Enable</h3>
-                        <p>Runbooks, docs and pairing so your engineers own what we built. I'm a force multiplier,
-                            not a dependency.</p>
+                        <p>Runbooks, docs and pairing so your engineers own what we built. The goal is a team
+                            that doesn't need me.</p>
                     </li>
                 </ol>
             </div>
@@ -403,22 +404,16 @@
                     <p class="section-label"><span aria-hidden="true">~/</span>about</p>
                     <h2 id="about-heading">A decade of keeping production calm</h2>
                     <p>I've spent more than ten years building and running cloud platforms across cybersecurity,
-                        fintech, IoT, fraud prevention, healthcare, web services and smart-home technology. That
-                        range means I've seen how the same DevOps problem shows up differently in a regulated bank
-                        and a fast-moving startup — and how to solve it for each.</p>
-                    <p>I've worked hands-on in <strong>PCI-DSS</strong> and <strong>HIPAA</strong> environments and
-                        carried teams through <strong>SOC 2 Type II</strong> audits — so compliance is something I
-                        design into the platform from the start, not bolt on the week before the assessor shows up.</p>
-                    <p>I've also managed DevOps teams of more than ten engineers: hiring, setting on-call and
-                        release practices, and growing engineers into owners of their systems. Today I lead AI at
-                        the company I work for, deciding
-                        where agents actually help, wiring them into real systems with tight access, and getting
-                        engineers to trust them. So I can work at the level you need: hands-on in the Terraform, or
-                        with your leadership on how the team runs.</p>
-                    <p>I speak in trade-offs, not buzzwords. Whether you're migrating to the cloud, taming a
-                        Kubernetes estate, or trying to make your cloud bill predictable, my job is to make your
-                        technology investments deliver measurable business value — and to leave your team stronger
-                        than I found it.</p>
+                        fintech, IoT, fraud prevention, healthcare, web services and smart-home technology,
+                        including <strong>PCI-DSS</strong> and <strong>HIPAA</strong> environments and
+                        <strong>SOC 2 Type II</strong> audits. The same DevOps problem looks different in a
+                        regulated bank and a fast-moving startup. I've solved it in both.</p>
+                    <p>I've managed DevOps teams of more than ten engineers: hiring, on-call, release practices,
+                        and growing engineers into owners of their systems. Today I lead AI at the company I work
+                        for, deciding where agents actually help, wiring them into real systems with tight access,
+                        and getting engineers to trust them.</p>
+                    <p>So I can work at the level you need: hands-on in the Terraform, or with your leadership on
+                        how the team runs. Either way I speak in trade-offs, not buzzwords.</p>
                     <a href="#contact" class="btn btn-ghost">Let's talk <span class="btn-arrow" aria-hidden="true">→</span></a>
                 </div>
                 <aside class="about-stats" aria-label="At a glance">
@@ -454,15 +449,10 @@
 
                 <div class="tech-grid">
                     <div class="tech-group">
-                        <h3>Cloud Platforms</h3>
+                        <h3>Cloud &amp; Containers</h3>
                         <ul class="chips">
-                            <li>Google Cloud</li>
                             <li>AWS</li>
-                        </ul>
-                    </div>
-                    <div class="tech-group">
-                        <h3>Containers &amp; Orchestration</h3>
-                        <ul class="chips">
+                            <li>Google Cloud</li>
                             <li>Kubernetes</li>
                             <li>Docker</li>
                         </ul>
@@ -500,6 +490,14 @@
                             <li>Apache Kafka</li>
                         </ul>
                     </div>
+                    <div class="tech-group">
+                        <h3>AI &amp; Agents</h3>
+                        <ul class="chips">
+                            <li>LLM agents</li>
+                            <li>MCP</li>
+                            <li>Guardrails &amp; audit logs</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
@@ -514,7 +512,7 @@
                         pipeline nobody trusts. I'll reply personally, usually within a day.</p>
                     <ul class="contact-channels">
                         <li>
-                            <a href="mailto:shtrull@gmail.com">
+                            <a href="mailto:shtrull+site@gmail.com?subject=%5Bftc-cloud.com%5D%20Intro%20call">
                                 <span class="channel-label">Email</span>
                                 <span class="channel-value">shtrull@gmail.com</span>
                             </a>
@@ -533,7 +531,7 @@
                         </li>
                     </ul>
                 </div>
-                <form id="contact-form" class="contact-form" action="mailto:shtrull@gmail.com?subject=Intro%20call" method="post" enctype="text/plain" novalidate>
+                <form id="contact-form" class="contact-form" action="mailto:shtrull+site@gmail.com" method="post" enctype="text/plain" novalidate>
                     <div class="form-group">
                         <label for="name">Name <span class="required" aria-hidden="true">*</span></label>
                         <input type="text" id="name" name="name" autocomplete="name" required aria-required="true" placeholder="Jane Doe">
@@ -565,6 +563,7 @@
                 <ul>
                     <li><a href="#services">Services</a></li>
                     <li><a href="#process">How I work</a></li>
+                    <li><a href="#engagements">Engagements</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#technologies">Stack</a></li>
                     <li><a href="#contact">Contact</a></li>
@@ -589,7 +588,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="scripts/script.js?v=8" defer></script>
+    <script src="scripts/script.js?v=9" defer></script>
 </body>
 
 </html>
