@@ -18,7 +18,7 @@ Strategy + visual system live in **`PRODUCT.md`** (who/what/why) and **`DESIGN.m
 GitHub Pages, auto-deploys on **push to `main`** (`.github/workflows/static.yml`). Pushing to main ships to production.
 
 ## Conventions & gotchas
-- **Cache-bust on every CSS/JS change.** Bump the `?v=N` query on the `styles.css` / `script.js` links in all three HTML files together (currently `v=10`). Stale CSS in browsers is otherwise a real problem.
+- **Cache-bust on every CSS/JS change.** Bump the `?v=N` query on the `styles.css` / `script.js` links in all three HTML files together (currently `v=11`). Stale CSS in browsers is otherwise a real problem.
 - **Scope global element selectors.** Header is `<header role="banner">` and section/footer headings are also `<header>`/`<nav>`. Bare `header {}` / `nav ul {}` rules leak and break section heads/footer — always scope to `header[role="banner"]`. (Bit us twice.)
 - **Icons are inline SVG, theme-aware.** Service-card icons and nav icons use `currentColor` / `var(--accent)` so they adapt dark↔light. No raster image icons — don't reintroduce PNG icons. Favicon: `assests/favicon/mark.svg` (+ PNG fallbacks).
 - **Theme:** dark is the default; set pre-paint via inline `<head>` script to avoid flash; user choice persisted in `localStorage`. Light theme must stay coherent.
@@ -39,8 +39,8 @@ The logo is the mono wordmark `~/ftc-cloud` with an accent cursor block (`.logo-
 Source is `assests/og/og-image.html` (repo-only, removed at deploy). Regenerate with:
 `chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=assests/og/og-image.png file://$PWD/assests/og/og-image.html`
 
-## Hero terminal
-The terminal shows true facts about this site, not sample numbers. The deploy workflow stamps the commit sha and date over the `<!--sha-->` / `<!--date-->` markers in `index.html` and fails the deploy if the markers are gone. Locally it reads "working tree". If a line stops being true (a build step, a dependency, a fourth font file), change the line.
+## Hero panels
+The hero's right side rotates six panels every 6s: `whoami`, `ls services/`, a before/after diff, `kubectl get problems`, the intro-call agenda, and the stat tiles. All six are in `index.html` stacked in one grid cell; the first has `is-active` in the markup so it shows without JS. `script.js` adds the dot buttons, pauses on hover/focus, stops for good once a dot is clicked, and never auto-rotates under `prefers-reduced-motion`. The diff and `kubectl` panels are illustrative; the rest repeat facts from the page, so keep them in step with the services, about stats and engagement copy.
 
 ## Contact tagging
 Site mail goes to the `+site` plus-address with a `[ftc-cloud.com]` subject tag, so it can be filtered. The visible address stays the plain one.

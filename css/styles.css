@@ -491,7 +491,6 @@ h1.hero-in { animation-name: hero-rise; }
 @keyframes hero-rise { from { transform: translateY(20px); } }
 
 /* Terminal panel */
-.hero-panel { perspective: 1400px; }
 .terminal {
     background: var(--bg-elev);
     border: 1px solid var(--border-strong);
@@ -530,15 +529,42 @@ h1.hero-in { animation-name: hero-rise; }
     white-space: pre;
     overflow-x: auto;
 }
-.terminal-note {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--faint);
-    margin: 0.9rem 0 0 0.25rem;
+/* Rotating hero panels share one grid cell, so the tallest sets the height and nothing jumps */
+.panel-stack { display: grid; }
+.panel {
+    grid-area: 1 / 1;
+    display: grid;
+    min-width: 0;
+    perspective: 1400px; /* must sit on the terminal's direct parent for its tilt to show */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s;
 }
+.panel.is-active { opacity: 1; visibility: visible; }
+/* Stat tiles stay 2x2 here at every width, so they do not make the stack taller than the terminals */
+.panel .about-stats { grid-template-columns: 1fr 1fr; }
+.panel-dots { display: flex; justify-content: center; gap: 0.25rem; margin-top: 0.9rem; }
+.panel-dots button {
+    width: 24px; height: 24px;
+    padding: 0; border: 0; background: none;
+    display: grid; place-items: center;
+    cursor: pointer;
+}
+.panel-dots button::before {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border-strong);
+    transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.panel-dots button:hover::before { background: var(--muted); }
+.panel-dots button[aria-pressed="true"]::before { background: var(--accent); transform: scale(1.3); }
 .t-prompt { color: var(--accent); }
 .t-cmd { color: var(--ink); }
 .t-ok { color: oklch(0.8 0.15 150); }
+.t-del { color: var(--danger); }
+[data-theme="light"] .t-ok { color: oklch(0.45 0.13 150); }
+[data-theme="light"] .t-del { color: oklch(0.5 0.19 25); }
 .t-dim { color: var(--faint); }
 .t-accent { color: var(--accent-bright); font-weight: 600; }
 .t-caret {

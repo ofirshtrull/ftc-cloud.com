@@ -100,6 +100,50 @@ document.addEventListener("DOMContentLoaded", function () {
     setTimeout(() => revealEls.forEach((el) => el.classList.add("is-visible")), 2500);
   }
 
+  /* ---------- Hero panel rotation ---------- */
+  const panelStack = document.getElementById("hero-panels");
+  const panels = panelStack ? Array.from(panelStack.querySelectorAll(".panel")) : [];
+  if (panels.length > 1) {
+    const heroPanel = panelStack.parentElement;
+    const dots = document.createElement("div");
+    dots.className = "panel-dots";
+    let current = 0;
+    let timer = null;
+    let userPicked = false;
+    const show = function (i) {
+      current = i % panels.length;
+      panels.forEach((p, n) => p.classList.toggle("is-active", n === current));
+      Array.from(dots.children).forEach((b, n) => b.setAttribute("aria-pressed", String(n === current)));
+    };
+    const stop = function () {
+      clearInterval(timer);
+      timer = null;
+    };
+    // Picking a panel by hand ends the rotation for good; reduced motion never starts it.
+    const start = function () {
+      if (prefersReducedMotion || userPicked || timer || heroPanel.matches(":hover")) return;
+      timer = setInterval(() => show(current + 1), 6000);
+    };
+    panels.forEach((p, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", "Show panel: " + p.dataset.label);
+      b.addEventListener("click", function () {
+        userPicked = true;
+        stop();
+        show(i);
+      });
+      dots.appendChild(b);
+    });
+    panelStack.after(dots);
+    heroPanel.addEventListener("pointerenter", stop);
+    heroPanel.addEventListener("pointerleave", start);
+    heroPanel.addEventListener("focusin", stop);
+    heroPanel.addEventListener("focusout", start);
+    show(0);
+    start();
+  }
+
   /* ---------- LinkedIn analytics ---------- */
   const linkedinLink = document.getElementById("linkedin-link");
   if (linkedinLink && typeof gtag === "function") {

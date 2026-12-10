@@ -33,10 +33,6 @@ jobs:
         uses: actions/configure-pages@v6
       - name: Drop repo-only docs from the published site
         run: rm -f AGENTS.md PRODUCT.md DESIGN.md assests/og/og-image.html
-      - name: Stamp the deployed commit into the hero terminal
-        run: |
-          sed -i "s|<!--sha-->[^<]*<!--/sha-->|${GITHUB_SHA::7}|; s|<!--date-->[^<]*<!--/date-->|$(date -u +%F)|" index.html
-          grep -q "${GITHUB_SHA::7}" index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
