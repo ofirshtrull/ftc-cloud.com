@@ -141,7 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (href.length > 2000) return setStatus("That's too long to hand off to an email app. Shorten it, or email it to shtrull@gmail.com directly.", "error");
       window.location.href = href;
       setStatus("Your email app should open with this message ready to send. Nothing opened? Email shtrull@gmail.com.", "");
-      if (typeof gtag === "function") gtag("event", "generate_lead", { method: "contact_form" });
+      if (typeof gtag === "function") gtag("event", "email_draft_opened", { method: "contact_form" });
     });
   }
 });
